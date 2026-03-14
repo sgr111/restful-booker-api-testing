@@ -12,10 +12,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Install Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: '18'
 
@@ -29,7 +29,7 @@ jobs:
         run: newman run "Restful Booker Testing.postman_collection.json" -e "Restful booker environment.postman_environment.json" -r htmlextra,cli --reporter-htmlextra-export TestReport.html
 
       - name: Upload Test Report
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         if: always()
         with:
           name: newman-test-report
